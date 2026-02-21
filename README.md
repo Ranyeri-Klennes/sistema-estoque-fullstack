@@ -32,3 +32,6 @@ Com a API rodando, ative seu ambiente virtual (se houver), instale a biblioteca 
 Navegue até a pasta `app_estoque`, instale as dependências e rode no navegador ou emulador:
 `flutter pub get`
 `flutter run -d chrome`
+
+
+<img width="678" height="719" alt="image" src="https://github.com/user-attachments/assets/9f0df65d-2711-49f1-a559-20b1c2d2fe13" />
