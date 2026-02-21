@@ -1,27 +1,34 @@
-# 🔋 Sistema de Estoque - Arquitetura Full-Stack
+# 📦 Sistema de Gestão de Estoque
 
-Um projeto completo de gerenciamento de estoque demonstrando a integração ponta a ponta entre Banco de Dados, Backend, Automação e Frontend Mobile.
+## 🎯 O Projeto
+Uma arquitetura Full-Stack completa desenvolvida para o gerenciamento e controle de estoque. O sistema resolve o problema de comunicação entre interfaces modernas e sistemas legados, permitindo a leitura de dados em massa e a atualização em tempo real para o usuário final.
 
-## 🏗️ Arquitetura do Sistema
-O projeto foi construído separando as responsabilidades em 4 camadas principais:
-1. **Banco de Dados (PostgreSQL):** Armazenamento persistente e seguro.
-2. **API REST (Node.js + Express + TypeScript):** O "cérebro" do sistema, controlando as regras de negócio e o CRUD (Create, Read, Update, Delete).
-3. **Automação Externa (Python):** Script que simula a integração com sistemas de terceiros, lendo um arquivo `.csv` e populando o banco via requisições POST.
-4. **Frontend / Mobile (Flutter):** Interface moderna e reativa para o usuário final consumir a API e gerenciar o estoque em tempo real.
+## 🛠️ Arquitetura e Tecnologias
+O projeto foi desenhado em 4 camadas independentes:
+* **Banco de Dados:** PostgreSQL (Modelagem relacional para garantia de integridade).
+* **Back-end / API:** Node.js + Express + TypeScript (API RESTful responsável pelo CRUD e regras de negócio).
+* **Integração / RPA:** Python (Script de automação que lê planilhas `.csv` e faz chamadas HTTP automatizadas para popular o banco via API).
+* **Front-end / Mobile:** Flutter + Dart (Interface responsiva utilizando Material 3, consumindo os endpoints da API em tempo real).
 
-## 🚀 Tecnologias Utilizadas
-* **Backend:** Node.js, TypeScript, Express, CORS, pg (node-postgres).
-* **Frontend:** Flutter, HTTP.
-* **Database:** PostgreSQL.
-* **Scripting:** Python, Requests.
+## 🚀 Como Executar Localmente
 
-## ⚙️ Como executar o projeto
+### Pré-requisitos
+* Node.js, Python, Flutter SDK e PostgreSQL instalados.
 
 ### 1. Banco de Dados
-Crie um banco chamado `estoque_moura` no PostgreSQL e execute o script:
-```sql
-CREATE TABLE produtos (
-    id SERIAL PRIMARY KEY,
-    nome VARCHAR(100) NOT NULL,
-    quantidade INTEGER NOT NULL DEFAULT 0
-);
+Crie um banco chamado `estoque_moura` no PostgreSQL e execute o script de criação da tabela `produtos` (campos: `id`, `nome`, `quantidade`).
+
+### 2. Back-end (API)
+Navegue até a pasta da API, instale as dependências e inicie o servidor:
+`npm install`
+`npm run dev` (A API rodará na porta 3000)
+
+### 3. Automação (Python)
+Com a API rodando, ative seu ambiente virtual (se houver), instale a biblioteca `requests` e rode o script para popular o banco:
+`pip install requests`
+`python importar.py`
+
+### 4. Front-end (Flutter)
+Navegue até a pasta `app_estoque`, instale as dependências e rode no navegador ou emulador:
+`flutter pub get`
+`flutter run -d chrome`
